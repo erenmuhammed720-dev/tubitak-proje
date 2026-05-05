@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anadolu Uygarlıkları</title>
+    <style>
+        body 
+        {
+            background: linear-gradient(135deg, #e0f2f1 0%, #b3e5fc 50%, #81d4fa 100%);
+            margin: 0;
+            padding: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            transition: background 0.5s ease;
+        }
+        .arkaplan 
+        {
+            background-color: #ffffff;
+            width: 90%;            
+            max-width: 1100px;    
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+        .banner 
+        {
+            width: 100%;
+            height: auto;
+            line-height: 0;
+        }
+        #bannerResim 
+        {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        h1 
+        {
+            background-color: #d32f2f;
+            color: white;
+            margin: 0;
+            padding: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        .menu 
+        {
+            width: 100%;
+            background-color: #37474f;
+            padding: 15px 0;
+        }
+        .menuiki 
+        {
+            width: 100%;
+            background-color: #37474f;
+            padding: 15px 0;
+        }
+        .ust-buton-container
+        {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; 
+            gap: 12px;
+            padding: 0 15px;
+        }
+         .button-container 
+         {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; 
+            gap: 12px;
+            padding: 0 15px;
+        }
+        .custom-btn 
+        {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 0.9rem;
+            min-width: 110px;
+        }
+        .ust-buton-container button
+        {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 0.9rem;
+            min-width: 110px;
+        }
+        .custom-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+       .ust-buton-container button:hover 
+       {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+       }
+        
+        .btn-hititler   
+        { 
+            background: linear-gradient(135deg, #ff1744, #d50000); 
+        }
+        .btn-urartular  
+        { 
+            background: linear-gradient(135deg, #00e5ff, #0091ea); 
+        }
+        .btn-lidyalilar 
+        {
+             background: linear-gradient(135deg, #76ff03, #43a047); 
+        }
+        .btn-iyonyalilar
+        {
+          background: linear-gradient(135deg, #ffea00, #fbc02d); color: black !important; 
+        }
+        .btn-frigler    
+        { 
+            background: linear-gradient(135deg, #e040fb, #8e24aa); 
+        }
+        .action-btn 
+        { 
+        background: linear-gradient(135deg, #ff9800, #f44336);
+        }
+        .theme-btn 
+        { 
+            background: #263238; border: 1px solid #546e7a; 
+        }
+    
+        .menuicbolum 
+        {
+            padding: 25px;
+            background-color: #fafafa;
+            min-height: 300px;
+        }
+        .quiz-container 
+        { 
+            display: flex; flex-direction: column; gap: 15px; 
+        }
+        .lacivert-kutu 
+        { 
+            background-color: #0d1b3d; 
+            padding: 15px; 
+            border-radius: 12px; 
+        }
+        .soru-kutu { 
+            background-color: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            color: black;
+            transition: background 0.3s;
+        }
+        .correct 
+        { 
+        background-color: #4CAF50 !important; color: white !important;
+        }
+        .wrong   
+        { 
+        background-color: #f44336 !important; color: white !important; 
+        }
+        .empty   
+        { 
+            background-color: #FFD54F !important; color: black !important; 
+        }
+
+        body.dark-mode 
+        {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+        body.dark-mode .arkaplan 
+          { 
+          background-color: #1a1a1a !important; 
+          }
+        body.dark-mode .menuicbolum 
+        { 
+            background-color: #5c8295; 
+        }
+        body.dark-mode .soru-kutu 
+         { 
+           background-color: #2c2c2c; 
+           color: white; 
+         } 
+         body.dark-mode .soru-kutu.correct 
+        { 
+          background-color: #2e7d32 !important; 
+          color: white !important;
+        }
+       body.dark-mode .soru-kutu.wrong 
+       { 
+        background-color: #c62828 !important; 
+        color: white !important;
+       }
+       body.dark-mode .soru-kutu.empty
+        { 
+         background-color: #f9a825 !important; 
+         color: black !important;
+        }
+
+    .okuma-satir 
+    {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    }
+    .okuma-resim-alan 
+    { 
+    flex: 1; 
+    min-width: 250px;
+    }
+
+    .okuma-resim-alan img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+
+    .okuma-metin-alan 
+    {
+    flex: 2; 
+    font-size: 17px;
+    line-height: 1.6;
+    }
+
+
+    hr.ayirici {
+    border: 0;
+    height: 1px;
+    background: rgba(224, 17, 17, 0.2); 
+    margin: 20px 0;
+    }
+
+
+    @media (max-width: 768px) 
+    {
+    .okuma-satir 
+    {
+        flex-direction: column !important; 
+    }
+    .okuma-resim-alan { width: 100%; }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="arkaplan">
+    <h1 id="anaBaslik">Anadolu Uygarlıkları: HİTİTLER</h1>
+    <div class="banner">
+        <img id="bannerResim" src="hititler.png" alt="Medeniyet Görseli">
+    </div>
+
+    <div class="menuiki">
+        <div class="ust-buton-container">
+            <button onclick="uygarlikDegistir('hititler')" class="btn-hititler">Hititler</button>
+            <button onclick="uygarlikDegistir('urartular')" class="btn-urartular">Urartular</button>
+            <button onclick="uygarlikDegistir('lidyalilar')" class="btn-lidyalilar">Lidyalılar</button>
+            <button onclick="uygarlikDegistir('iyonyalilar')" class="btn-iyonyalilar">İyonyalılar</button>
+            <button onclick="uygarlikDegistir('frigler')" class="btn-frigler">Frigler</button>
+        </div>
+    </div>
+
+    <div class="menu" style="background-color: #455a64;"> 
+        <div class="button-container">
+            <button onclick="icerikGoster('okuma')" class="custom-btn action-btn">📖 Okuma</button>
+            <button onclick="icerikGoster('dinleme')" class="custom-btn action-btn">🎧 Dinleme</button>
+            <button onclick="icerikGoster('soru')" class="custom-btn action-btn">❓ Soru-Cevap</button>
+            <button onclick="temaDegistir()" id="themeBtn" class="custom-btn theme-btn">🌙 Gece Modu</button>
+        </div>
+    </div>  
+
+    <div class="menuicbolum" id="icerikAlani">
+        <p style="text-align:center; color:#000000; margin-top:50px;">Başlamak için bir bölüm seçiniz.</p>
+    </div>
+</div>
+
+<script>
+    const uygarliklar = {
+    hititler: { 
+        baslik: "Anadolu Uygarlıkları: HİTİTLER", 
+        resim: "image/hititler.png", 
+        okuma: `
+            <div class="okuma-bolum"><h3>1. Bölüm: Tarihsel Temeller</h3><p>Hititlerin kökeni, 
+            MÖ 2000'lerde Kafkaslar veya Balkanlar üzerinden Anadolu'ya göç eden Hint-Avrupa kökenli kabilelere dayanabilir; 
+            yerli Hatti halkıyla karışarak Anadolu'da ilk merkezi devleti kurdular.
+            Asurlu tüccarların Anadolu'dan eklenmesiyle (MÖ 19.yy) güçlenip 1650'de "Eski Krallık" dönemi başlatıldı; 
+            I. Hattuşili ve I. Murşili gibi krallar Kaniş ve Halpa'yı fethederek başkent Hattuşa'yı (Boğazköy) kurdu. 
+            "Orta Krallık"ta iç karışıklıklar yaşanırken Telipinu Fermanı ile taht veraseti ve eyalet sistemi düzenlendi; 
+            "Yeni Krallık" (MÖ 1400-1200) dönemi III. Hattuşili ve II. Muvattali ile zirveye ulaştılar,
+            Kadeş Savaşı (MÖ 1274) sonrasında ilk yazılı barış antlaşmasını Mısır'la imzaladılar.</p></div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>2. Bölüm: Sosyal ve Siyasi Yapı</h3><p>Toplumun bedeli:
+            Kral ve ailesi en üstte, asiller (soylular), bendenler, özgür köylüler ve eserlerkârlar, en temel köleler (savaş esirleri) yer alıyordu.
+            Kadınlarda mülk sahibi olabilir, gelecekte tapınılırdı; Kraliçe (Tavananna) dini törenleri yönetirdi. 
+            Tarım (buğday, arpa), hayvancılık ve madencilik (demir işlemeleriydiler) ekonomiyi taşırdı; 
+            geniş aile birimleri (okul sistemiyle) sosyal düzeni sağlar. Hatti etkileriyle çok eşlilik ve büyüme ritüelleri yaygındı
+            Kral (Labarna), mutlak hükümdar, başkomutan ve başrahipti; meşruiyeti fırtına tanrısı Teşup'tan alırdı.
+            Merkezi yönetimde pankuş (soylu meclisi) rollerindeydi; eyaletler valilerce (bel madurnu) idare edilir, vergi ve asker toplardı.
+            Güçlü ordu (arabalı savaş birimleri) ile Mısır, Mitanni ve Asur'a karşı Üstünlük kurdular; Diplomaside "kardeşlik evliliği" 
+            ve çivi yazısıyla arşivlenmiş yıllıklar kullanıldılar.
+            Diplomatik yazışmalar (Amarna mektupları) Akadça ile yapıldı
+            </p></div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>3. Bölüm: Kültürel Miras</h3><p>
+            Çok tanrılı panteonlarında Teşup (fırtına), Hepat (bereket) ve Hatti tanrıları (Kuşuh) birleşti; 
+            binlerce tablet mitler (Kumarbi sorunu) ve ritüeller çürüğüne ulaştı. 
+            Çivi yazı (Akad alfabesiyle Hint-Avrupa dillerini yazdılar) ve Luvi hiyeroglifleri icat ettiler; edebiyatta "Şahmerdan" destanı epik bir başyapıttır. 
+            Mimari dehası: Hattuşa surları (6 km, aslan kapıları), Yazılıkaya'da tanrı kabartmaları, Alacahöyük sfenksler. 
+            Demir işleme, savaş arabası ve sulama sistemleri teknolojik mirasları; UNESCO listesindeki Hattuşa ve Alacahöyük, 
+            Anadolu kültürünün temel varlıklarıdır.
+            </p></div>
+        `,
+        dinleme: "sound/hititses.mp3" 
+    },
+    urartular: { 
+        baslik: "Anadolu Uygarlıkları: URARTULAR", 
+        resim: "image/urartular.png", 
+        okuma: `
+            <div class="okuma-bolum"><h3>1. Bölüm: Tarihsel Temeller</h3><p>MÖ 13. yüzyıldan itibaren bölgedeki dağınık aşiretler (Uruatri ve Nairi konfederasyonları), 
+            güneydeki saldırgan Asur İmparatorluğu’na karşı hayatta kalabilmek için birleşmek zorunda kaldı. Yani Urartu, bir "savunma ittifakı" olarak doğdu.
+            MÖ 840 civarında I. Sarduri, Van Gölü kıyısındaki Tuşpa'yı (Van Kalesi) başkent yaparak dağınık yapıları tek bir bayrak altında topladı.
+            Bu dönemden itibaren Urartular, Yakın Doğu'nun en güçlü devletlerinden biri haline geldi.Urartular, Doğu Anadolu’nun zorlu coğrafyasını mühendislik ile fethettiler.
+            Kayaları oyarak inşa ettikleri devasa kaleler, barajlar ve bugün bile çalışan Şamran Kanalı gibi sulama sistemleri,
+            devletin ekonomik ve askeri gücünün temelini oluşturdu.
+            </p></div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>2. Bölüm: Sosyal ve Siyasi Yapı</h3><p>Urartuların sosyal ve siyasi yapısı, Doğu Anadolu’nun sarp coğrafyasına uyum sağlamış, 
+            son derece disiplinli ve merkeziyetçi bir temele dayanır. Siyasi açıdan devlet, gücünü tanrıdan aldığına inanılan mutlak bir monarşiyle yönetilirdi. 
+            Kral, baş tanrı Haldi’nin yeryüzündeki vekili ve orduların başkomutanı kabul edildiği için yönetim teokratik bir karakter taşırdı. 
+            Tüm kararların alındığı merkez olan Tuşpa, imparatorluğun kalbiydi ve uzak bölgeler merkeze bağlı valiler aracılığıyla denetlenirdi. 
+            Bu eyalet sistemi, Urartuların geniş topraklar üzerinde hakimiyet kurmasını ve vergilerin düzenli toplanmasını sağlamıştır.
+            Sosyal yapı ise keskin tabakalardan oluşmaktaydı. En üstte kral, ailesi, yüksek dereceli bürokratlar ve ordu komutanlarından oluşan soylu sınıfı yer alırdı.
+             Bu imtiyazlı grup, devasa surlarla korunan görkemli kalelerde yaşardı. Toplumun orta kesimini ise hür vatandaşlar olan zanaatkarlar, 
+             tüccarlar ve özellikle maden işçiliğinde uzmanlaşmış ustalar oluştururdu. 
+             Tarımla uğraşan köylü kesim, devletin inşa ettiği devasa sulama kanallarının çevresinde yerleşik bir hayat sürer ve üretimin sürekliliğini sağlardı. 
+             Sosyal hiyerarşinin en altında ise genellikle savaşlarda ele geçirilen ve kale inşaatları ile ağır bayındırlık işlerinde çalıştırılan esirler bulunurdu.
+              Ayrıca Urartu kralları, fethettikleri bölgelerdeki halkları stratejik noktalara taşıyarak zorunlu iskan politikası izlemiş, 
+              bu sayede hem boş arazileri tarıma açmış hem de olası isyanların önüne geçerek toplumsal kontrolü pekiştirmişlerdir.
+              
+              </p></div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>3. Bölüm: Kültürel Miras</h3>
+            <p>Urartu kültürel mirası, sarp dağ coğrafyasını teknoloji ve sanatla harmanlayan, etkileri kendilerinden sonraki Pers ve Ermeni kültürlerine kadar uzanan köklü bir birikimdir.
+            Bu mirasın en belirgin özelliği, doğaya hükmeden devasa mühendislik projeleri ve maden işçiliğindeki rakipsiz ustalıktır.
+            Urartuların dünya medeniyetine bıraktığı en somut iz, "taşın ve suyun efendileri" ünvanını hak ettiren mimari ve hidrolik başarılarıdır. 
+            Kayaları adeta bir kağıt gibi işleyerek inşa ettikleri görkemli kaleler, saraylar ve tapınaklar, 
+            günümüzde bile Doğu Anadolu silüetinin ayrılmaz bir parçasıdır. Özellikle Van'daki Şamran Kanalı gibi sulama sistemleri,
+            yaklaşık 2800 yıldır işlevini sürdürerek antik dünya mühendisliğinin zirvesini temsil eder.
+            Bu yapılar, Urartuların sadece savaşçı değil, aynı zamanda yerleşik hayatı ve tarımı kutsayan bir "vaha medeniyeti" kurduklarını kanıtlar.
+            Sanat alanında ise Urartu mirası, özellikle metal işçiliği ve takı sanatıyla öne çıkar. 
+            Tunçtan yapılan miğferler, kalkanlar, kemerler ve mobilya aksamları; aslan, boğa ve kanatlı cin figürleriyle bezeli estetik bir anlayışı yansıtır.
+            Urartu ustalarının geliştirdiği bu "hayvan üslubu", Kafkasya üzerinden bozkır kültürlerine ve batıda Frigya ile Yunan dünyasına kadar ihraç edilmiştir. 
+            Yazılı kültürde ise hem Asur çivi yazısını hem de kendilerine özgü hiyeroglifleri kullanarak bölgenin tarihsel hafızasını taş kitabelere kazımışlardır.
+            Bugün bu kitabeler, Urartuca dilinin ve bölge tarihinin en önemli birincil kaynaklarıdır. Dini inanışlarındaki çok tanrılı panteon ve açık hava tapınakları
+            ise, Anadolu'nun kadim inanç sistemlerinin özgün bir halkasını oluşturur.</p></div>
+        `,
+        dinleme: "sound/urartuses.mp3" 
+    },
+    lidyalilar: { 
+        baslik: "Anadolu Uygarlıkları: LİDYALILAR", 
+        resim: "image/lidya.png", 
+        okuma: `
+            <div class="okuma-bolum"><h3>1. Bölüm: Tarihsel Temeller</h3>
+            <p>Lidyalılar, Gediz ve Küçük Menderes havzasında yaşamıştır.
+            Lidyalılar, Hitit İmparatorluğu'nun yıkılmasından sonra bölgedeki küçük beyliklerin birleşmesiyle ortaya çıkmıştır. 
+            Başkentleri, ticaret yollarının kesişme noktasında bulunan stratejik Sardes (Salihli) şehridir. 
+            Tarih sahnesine asıl çıkışları, MÖ 680 civarında Giges’in Mermnadlar hanedanını kurmasıyla gerçekleşmiştir.
+            Coğrafi olarak Ege kıyıları ile İç Anadolu arasında bir köprü görevi görmeleri, onları dönemin ticaret devi haline getirmiştir.
+            Lidyalılar, zengin maden yatakları ve ticaret yolları sayesinde büyük bir ekonomik güç haline gelmişlerdir. 
+            MÖ 6. yüzyılda Krezüs döneminde en parlak dönemlerini yaşamış, zenginlikleriyle ünlü olmuşlardır. 
+            Ancak MÖ 546'da Persler tarafından yenilgiye uğratılmış ve toprakları Pers İmparatorluğu'na katılmıştır.
+            </p></div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>2. Bölüm: Sosyal ve Siyasi Yapı</h3>
+            <p>
+            Lidya, gücünü ticaretten alan merkeziyetçi bir krallıkla yönetilmiştir. 
+            Siyasi yapı, kralın mutlak otoritesine dayalıdır ancak yönetimde zengin tüccar sınıfı ve soyluların da etkisi hissedilir.
+            Sosyal yapı ise oldukça hareketlidir; ticaretin getirdiği zenginlik sayesinde Lidyalılar, çevre medeniyetlere kıyasla daha yüksek bir refah seviyesine sahip olmuştur. 
+            Ordu sistemlerinde ise ilginç bir yöntem izlemişler; kendi vatandaşlarından oluşan çekirdek bir ordunun yanı sıra, 
+            zenginliklerine güvenerek büyük oranda ücretli askerlerden yararlanmışlardır. Bu durum, Pers saldırıları sırasında sadakat sorunlarına yol açarak yıkılmalarını hızlandırmıştır.
+            
+            </p></div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>3. Bölüm: Kültürel Miras</h3>
+            <p>
+            Lidyalıların insanlık tarihine bıraktığı en devrimci miras, parayı icat etmeleri (elektrum sikke) ve paraya dayalı ticaret sistemini başlatmalarıdır. 
+            Bu buluş, takas ekonomisini sona erdirerek modern finansın temellerini atmıştır. Mimari alanda ise "Tümülüs" adı verilen devasa yığma mezarlar 
+            (örneğin Bin Tepeler) inşa etmişlerdir. Ayrıca Efes’ten başlayıp Mezopotamya’ya kadar uzanan ünlü Kral Yolu’nun inşasında ve geliştirilmesinde 
+            büyük rol oynamışlardır. Sanatta Yunan ve Anadolu etkilerini birleştirmiş, özellikle altın işçiliği ve kozmetik (parfüm/merhem) alanında dünyaca ünlü eserler üretmişlerdir.
+            Lidyalılar, zengin kültürel birikimleriyle sadece kendi dönemlerinde değil, sonraki medeniyetler üzerinde de derin etkiler bırakmışlardır. 
+            Paranın icadı, ekonomik sistemlerde devrim yaratırken, mimari ve sanatsal başarıları da Anadolu'nun kültürel zenginliğine önemli katkılar sağlamıştır. 
+            Bugün Lidya'nın kalıntıları, özellikle Sardes'teki arkeolojik alanlar, bu eski uygarlığın görkemli geçmişine tanıklık etmektedir.
+            </p></div>
+        `,
+        dinleme: "sound/lidyases.mp3" 
+    },
+    iyonyalilar: { 
+        baslik: "Anadolu Uygarlıkları: İYONYALILAR", 
+        resim: "image/iyonya.png", 
+        okuma: `
+            <div class="okuma-bolum"><h3>1. Bölüm: Tarihsel Temeller</h3>
+            <p>
+             İyonyalılar, Batı Anadolu kıyılarında şehir devletleri kurmuştur.
+             Tarihsel Temelleri: MÖ 1200'lerde Yunanistan’dan gelen Akaların Batı Anadolu kıyılarına (İzmir ve Aydın çevresi) yerleşmesiyle kurulmuşlardır. 
+             Tek bir devlet yerine, 12 bağımsız şehir devletinden (Efes, Milet, Foça vb.) oluşan İyon Birliği çatısı altında toplanmışlardır. 
+             Deniz ticareti sayesinde hızla zenginleşen bu şehirler, antik dünyanın bilim ve sanat merkezi haline gelmiştir.
+             MÖ 6. yüzyılda Persler tarafından fethedilmiş, ancak kültürel ve ticari faaliyetlerini sürdürmüşlerdir. 
+             MÖ 5. yüzyılda Atina'nın liderliğindeki Delos Birliği'ne katılarak Yunan dünyasının önemli bir parçası olmuşlardır.
+             İyonyalılar, özellikle felsefe, matematik, astronomi ve tıp alanlarında büyük ilerlemeler kaydetmişlerdir. 
+             Thales, Anaksimandros ve Anaksimenes gibi filozoflar, evrenin temel prensiplerini sorgulayarak Batı düşüncesinin temellerini atmışlardır.
+             Ayrıca Herodot gibi tarihçilerle tarihe objektif bir bakış açısı kazandırmışlardır.
+             Denizcilik ve ticaretteki üstünlükleri sayesinde Akdeniz'in dört bir yanına yayılmış, kültürel etkileşimleriyle de bölgenin zenginleşmesine katkıda bulunmuşlardır.
+
+            </p></div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>2. Bölüm: Sosyal ve Siyasi Yapı</h3>
+            <p>
+            İyonyalılar merkezi bir krallıkla yönetilmemiş, her şehir kendi meclisi ve yasalarıyla idare edilmiştir. 
+            Bu özgürlükçü ortam, dünyada ilk kez demokratik yönetim denemelerinin yapılmasına zemin hazırlamıştır. 
+            Sosyal yapı; zengin tüccarlar, denizciler ve zanaatkarlar üzerine kuruludur. 
+            Dogmatik inançların zayıf olduğu bu toplumsal düzen, özgür düşünceyi ve felsefeyi beslemiştir.
+
+            </p></div>
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>3. Bölüm: Kültürel Miras</h3>
+            <p>
+            İyonya, modern bilimin ve felsefenin beşiğidir. Thales, Anaksimandros ve Hipokrat gibi isimler burada yetişmiştir. 
+            Mimari alanda "İyon Düzeni" adı verilen sütun başlıkları ile Efes’teki Artemis Tapınağı gibi devasa yapılar bırakmışlardır.
+            Ayrıca, Akdeniz ve Karadeniz’de kurdukları koloniler sayesinde kültürel etkileşimi tüm dünyaya yaymışlardır.
+            </p></div>
+        `,
+        dinleme: "sound/iyonyases.mp3" 
+    },
+    frigler: { 
+        baslik: "Anadolu Uygarlıkları: FRİGLER", 
+        resim: "image/frigler.png", 
+        okuma: `
+            <div class="okuma-bolum"><h3>1. Bölüm: Tarihsel Temeller</h3>
+            <p>
+            Frigler, Antik Çağ’da Anadolu’nun kaderini belirleyen en önemli kavimlerden biridir. 
+            Kökenleri hakkında en güçlü teori, <strong>M.Ö. 1200 civarında gerçekleşen ve "Ege Göçleri" </strong>
+            olarak bilinen büyük hareketlilikle Balkanlar’dan Anadolu’ya geldikleridir. 
+            Tarihçi Herodot, Friglerin Balkanlar’daki eski isimlerinin "Brigler" olduğunu belirtir. 
+            Anadolu’ya giriş yaptıklarında, dönemin süper gücü olan Hitit İmparatorluğu’nun yıkılma sürecini hızlandırmış ve onların boşalttığı 
+            Orta Anadolu topraklarına yerleşmişlerdir.<strong>M.Ö. 9. yüzyıla gelindiğinde, merkezi bir krallık kurmayı başaran Frigler, 
+            Sakarya ve Porsuk nehirleri</strong> arasındaki bölgeyi ana merkezleri yapmışlardır. <strong>Devletin kurucusu olarak kabul edilen Kral Gordios, 
+            başkente kendi adını vererek Gordion şehrini inşa etmiştir.</strong> Frigler, askeri ve ticari açıdan stratejik bir konuma sahip 
+            olan Gordion sayesinde kısa sürede zenginleşmişlerdir.En parlak dönemleri M.Ö. 750-700 yılları arasında, Gordios’un oğlu efsanevi 
+            <strong>Kral Midas döneminde yaşanmıştır.</strong> Bu dönemde Frigya, sadece bir bölge devleti değil; Asur, Urartu ve Geç Hitit şehir devletleri ile 
+            diplomatik ve ticari ilişkiler kuran büyük bir bölgesel güç haline gelmiştir. Ancak bu altın çağ, M.Ö. 695 yılında doğudan gelen 
+            savaşçı Kimmer akınlarıyla büyük bir darbe almıştır. Başkent Gordion’un yakılıp yıkılması ve Midas’ın trajik ölümüyle siyasi bağımsızlıklarını 
+            yitirmişlerdir. Siyasi güçlerini kaybetmelerine rağmen, Frig kültürü ve sanatı Anadolu’da yüzyıllarca yaşamaya devam etmiş, sonraki dönemlerde 
+            Lidya ve Pers imparatorluklarını bile derinden etkilemiştir.
+            </p></div>
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>2. Bölüm: Sosyal ve Siyasi Yapı</h3>
+            <p>
+            Frigya, başında güçlü bir kralın bulunduğu bir krallıkla yönetiliyordu. 
+            Toplumun temelini tarım ve hayvancılıkla uğraşan özgür köylüler oluştururdu. 
+            Sakarya Irmağı ve çevresindeki verimli topraklar sayesinde tarım o kadar kutsaldı ki; saban kıran veya öküz 
+            öldüren kişiye ağır cezalar, hatta ölüm cezası verilirdi. Bu durum, hukuk sisteminin ekonomik ihtiyaçlara göre 
+            şekillendiğini gösterir. Ayrıca dokumacılıkta çok ileri gitmişlerdi; tarihteki ilk halı ve kilim örnekleri kabul 
+            edilen <strong>"Tapates"</strong> adlı kilimleri dokuyarak ticaret ağlarını genişletmişlerdir.
+            </p></div>
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>3. Bölüm: Kültürel Miras</h3>
+            <p> 
+            Frigya, başında güçlü bir kralın bulunduğu bir krallıkla yönetiliyordu. 
+            Toplumun temelini tarım ve hayvancılıkla uğraşan özgür köylüler oluştururdu. 
+            Sakarya Irmağı ve çevresindeki verimli topraklar sayesinde tarım o kadar kutsaldı ki; saban kıran veya öküz 
+            öldüren kişiye ağır cezalar, hatta ölüm cezası verilirdi. Bu durum, hukuk sisteminin ekonomik ihtiyaçlara göre 
+            şekillendiğini gösterir. Ayrıca dokumacılıkta çok ileri gitmişlerdi; tarihteki ilk halı ve kilim örnekleri kabul 
+            edilen <strong>"Tapates"</strong> adlı kilimleri dokuyarak ticaret ağlarını genişletmişlerdir.
+            </p></div>
+        `,
+        dinleme: "sound/frigses.mp3" 
+    }
+};
+
+    let aktifUygarlik = "hititler";
+
+    function uygarlikDegistir(isim) {
+        aktifUygarlik = isim;
+        document.getElementById("bannerResim").src = uygarliklar[isim].resim;
+        document.getElementById("anaBaslik").innerText = uygarliklar[isim].baslik;
+        document.getElementById("icerikAlani").innerHTML = "";
+    }
+
+    function temaDegistir() {
+        document.body.classList.toggle("dark-mode");
+        const btn = document.getElementById("themeBtn");
+        btn.innerText = document.body.classList.contains("dark-mode") ? "☀️ Gündüz Modu" : "🌙 Gece Modu";
+    }
+
+    function icerikGoster(tur) {
+    const alan = document.getElementById("icerikAlani");
+    if(tur === "okuma") {
+        alan.innerHTML = uygarliklar[aktifUygarlik].okuma;
+    } else if(tur === "dinleme") {
+        alan.innerHTML = `<div style="text-align:center; padding:50px;"><audio controls><source src="${uygarliklar[aktifUygarlik].dinleme}"></audio></div>`;
+    } else if(tur === "soru") {
+         alan.innerHTML = `<div class="quiz-container">
+                ${[1,2,3,4,5,6,7,8,9,10].map(i => `
+                <div class="lacivert-kutu"><div class="soru-kutu" id="qBox${i}"><p><strong>${i}) ${soruGetir(i)}</strong></p>${secenekGetir(i)}</div></div>
+                `).join("")}
+                <div style="text-align:center; padding:20px;">
+                <button class="custom-btn action-btn" onclick="cevapKontrol()">Kontrol Et</button>
+                <div id="sonuc" style="margin-top:15px; font-weight:bold;">
+                </div>
+                    </div>
+            </div>`;
+        }
+    }
+    
+    function soruGetir(i){
+        const sorular = 
+        { 1:"Hititlerin başkenti neresidir?", 
+        2:"Parayı ilk kullanan uygarlık?", 
+        3:"Van Kalesi hangi uygarlığa aittir?",
+         4:"Kral Yolu hangi uygarlığa aittir?", 
+         5:"Yazıyı Anadolu’ya getiren uygarlık?",
+          6:"Friglerin en ünlü kralı?", 
+          7:"İyonyalılar hangi alanda gelişmiştir?", 
+          8:"Urartular hangi bölgede kurulmuştur?", 
+          9:"Lidyalıların ünlü kralı?", 
+          10:"Kadeş Antlaşması kimlerle yapılmıştır?" };
+        return sorular[i];
+    }
+
+    function secenekGetir(i){
+        const secenekler = {
+            1:["Troya","Hattuşaş","Efes","Sardes"],
+            2:["Frigler","Lidyalılar","Urartular","Hititler"],
+            3:["Urartular","Lidyalılar","Hititler","Frigler"],
+            4:["Hititler","Lidyalılar","Frigler","Urartular"],
+            5:["Asurlar","Frigler","Urartular","Lidyalılar"],
+            6:["Midas","Krezüs","Menua","Şuppiluliuma"],
+            7:["Tarım","Ticaret","Bilim ve Felsefe","Madencilik"],
+            8:["Ege","Marmara","Van Gölü çevresi","Akdeniz"],
+            9:["Midas","Krezüs","Menua","Şuppiluliuma"],
+            10:["Asurlar","Urartular","Mısırlılar","Frigler"]
+        };
+        return secenekler[i].map((s,idx)=>`
+            <label style="display:block; margin:5px 0; cursor:pointer;">
+                <input type="radio" name="q${i}" value="${String.fromCharCode(65+idx)}"> ${String.fromCharCode(65+idx)}) ${s}
+            </label>`).join("");
+    }
+    function cevapKontrol() {
+        const dogruCevaplar = { 1:"B", 2:"B", 3:"A", 4:"B", 5:"A", 6:"A", 7:"C", 8:"C", 9:"B", 10:"C" };
+        let d = 0, y = 0, b = 0;
+        for(let i=1; i<=10; i++)
+           {
+            const box = document.getElementById(`qBox${i}`);
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            box.classList.remove("correct", "wrong", "empty");
+            if(!selected) 
+            { 
+                b++; box.classList.add("empty"); 
+            }
+            else if(selected.value === dogruCevaplar[i]) 
+            { 
+                d++; box.classList.add("correct"); 
+            }
+            else 
+            { 
+                y++; box.classList.add("wrong"); 
+            }
+        }
+        document.getElementById("sonuc").innerHTML = `✅ Doğru: ${d} | ❌ Yanlış: ${y} | ⚠️ Boş: ${b}`;
+    }
+</script>
+</body>
+</html>
